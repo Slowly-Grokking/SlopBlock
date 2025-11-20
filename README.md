@@ -30,9 +30,6 @@ SlopBlock helps you reclaim your YouTube feed by blocking low-quality content ch
 5. Select the SlopBlock folder
 6. Done! The extension is now active
 
-### From Release
-Download the latest `.crx` file from the [Releases](../../releases) page and drag it into `chrome://extensions/`
-
 ## How to Use
 
 ### Marking Channels as Slop
