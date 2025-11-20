@@ -4,7 +4,7 @@ Block slop videos on YouTube using crowd-sourced voting, similar to SponsorBlock
 
 ## What is SlopBlock?
 
-SlopBlock helps you reclaim your YouTube feed by blocking low-quality content channels. Using community voting, channels identified as "slop" are automatically hidden from your YouTube experience.
+SlopBlock helps you reclaim your YouTube feed by blocking low-quality content channels. Using community voting, channels identified as "slop" are automatically hidden from your YouTube experience. Slop is not relegated to only 'AI Slop' but can be used to block any and all slop from bot accounts, accounts that steal content, corporate shill accounts, etc. We are hopeful that the community can set and maintain the quality bar as to what is considered Slop or not.
 
 ## Features
 
