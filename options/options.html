@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SlopBlock Dashboard</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>SlopBlock Dashboard</h1>
+      <p class="tagline">Block Slop on YouTube with Crowd-Sourced Power</p>
+    </header>
+
+    <nav class="tabs">
+      <button class="tab-button active" data-tab="stats">Stats</button>
+      <button class="tab-button" data-tab="blocked">Blocked Channels</button>
+      <button class="tab-button" data-tab="settings">Settings</button>
+      <button class="tab-button" data-tab="import-export">Import/Export</button>
+    </nav>
+
+    <!-- Stats Tab -->
+    <section class="tab-content active" id="stats">
+      <div class="stats-grid">
+        <div class="stat-card highlight">
+          <div class="stat-icon">&#128681;</div>
+          <div class="stat-value" id="videosBlockedStat">0</div>
+          <div class="stat-label">Videos Blocked</div>
+          <div class="stat-description">Total videos hidden on your browser</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon">&#128680;</div>
+          <div class="stat-value" id="channelsReportedStat">0</div>
+          <div class="stat-label">Channels You've Reported</div>
+          <div class="stat-description">Total channels you've marked as slop</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon">&#128683;</div>
+          <div class="stat-value" id="blockedChannelsStat">0</div>
+          <div class="stat-label">Your Blocked Channels</div>
+          <div class="stat-description">Channels you'll never see again</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon">&#127760;</div>
+          <div class="stat-value" id="crowdDataStat">0</div>
+          <div class="stat-label">Community Database Size</div>
+          <div class="stat-description">Total channels in your crowd-sourced database</div>
+        </div>
+      </div>
+
+      <div class="impact-message">
+        <h2>Your Impact</h2>
+        <p id="impactMessage">Keep reporting slop to help clean up YouTube for everyone!</p>
+      </div>
+    </section>
+
+    <!-- Blocked Channels Tab -->
+    <section class="tab-content" id="blocked">
+      <div class="section-header">
+        <h2>Channels You Marked as Slop</h2>
+        <input type="text" id="searchBlocked" placeholder="Search channels..." class="search-input">
+      </div>
+
+      <div class="channel-list" id="blockedChannelsList">
+        <p class="empty-state">No blocked channels yet. Start marking slop channels on YouTube!</p>
+      </div>
+
+      <div class="section-header" style="margin-top: 40px;">
+        <h2>Crowd-Sourced Flags</h2>
+        <input type="text" id="searchCrowd" placeholder="Search flagged channels..." class="search-input">
+      </div>
+
+      <div class="channel-list" id="crowdChannelsList">
+        <p class="empty-state">No crowd-sourced data yet. Import a community database to get started!</p>
+      </div>
+    </section>
+
+    <!-- Settings Tab -->
+    <section class="tab-content" id="settings">
+      <div class="settings-section">
+        <h2>Firebase Sync Status</h2>
+
+        <div class="setting-card">
+          <div class="firebase-status">
+            <div class="status-item">
+              <span class="status-label">Configuration:</span>
+              <span class="status-value" id="firebaseConfigStatus">Checking...</span>
+            </div>
+            <div class="status-item">
+              <span class="status-label">Last Sync:</span>
+              <span class="status-value" id="firebaseLastSync">Never</span>
+            </div>
+            <div class="status-item">
+              <span class="status-label">Crowd Database Size:</span>
+              <span class="status-value" id="firebaseCrowdSize">0 channels</span>
+            </div>
+          </div>
+          <button class="btn-primary" id="syncNowBtn" style="margin-top: 12px;">Sync Now</button>
+          <p class="setting-description">
+            Firebase enables real-time crowd-sourced voting. See FIREBASE-SETUP.md for configuration instructions.
+          </p>
+        </div>
+      </div>
+
+      <div class="settings-section">
+        <h2>Blocking Mode</h2>
+
+        <div class="setting-card">
+          <div class="setting-header">
+            <div>
+              <h3>Strict Mode</h3>
+              <p>Block any video from channels with at least 1 flag</p>
+            </div>
+            <label class="toggle">
+              <input type="checkbox" id="strictModeToggle">
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="setting-card" id="thresholdSetting">
+          <div class="setting-header">
+            <div>
+              <h3>Confirmation Threshold</h3>
+              <p>Number of confirmations needed to block a channel in non-strict mode</p>
+            </div>
+            <span class="threshold-value" id="thresholdDisplay">2</span>
+          </div>
+          <input type="range" id="thresholdSlider" min="1" max="10" value="2" class="slider">
+          <div class="slider-labels">
+            <span>1</span>
+            <span>5</span>
+            <span>10</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="settings-section">
+        <h2>Data Management</h2>
+
+        <div class="setting-card">
+          <button class="btn-danger" id="clearAllData">Clear All Data</button>
+          <p class="setting-description">This will remove all blocked channels, crowd data, and reset your stats. This action cannot be undone.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Import/Export Tab -->
+    <section class="tab-content" id="import-export">
+      <div class="import-export-section">
+        <h2>Export Your Data</h2>
+        <p>Export your blocked channels and crowd-sourced data to share with others or backup your data.</p>
+        <button class="btn-primary" id="exportDataBtn">Export Data (JSON)</button>
+      </div>
+
+      <div class="import-export-section">
+        <h2>Import Data</h2>
+        <p>Import crowd-sourced data or restore from a backup. Data will be merged with your existing database.</p>
+
+        <div class="import-options">
+          <label class="checkbox-label">
+            <input type="checkbox" id="mergeBlockedCheck" checked>
+            <span>Merge blocked channels</span>
+          </label>
+          <label class="checkbox-label">
+            <input type="checkbox" id="mergeCrowdCheck" checked>
+            <span>Merge crowd-sourced data</span>
+          </label>
+        </div>
+
+        <input type="file" id="importFileInput" accept=".json" style="display: none;">
+        <button class="btn-primary" id="importDataBtn">Import Data (JSON)</button>
+      </div>
+
+      <div class="import-export-section">
+        <h2>Community Database</h2>
+        <p>Share your exported data with the community or download community-maintained lists to enhance your blocking.</p>
+        <p class="note">Note: A backend server for real-time syncing will be added in a future update. For now, use import/export to share data.</p>
+      </div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="../firebase-config.js"></script>
+  <script src="../utils/firebase-service.js"></script>
+  <script src="../utils/storage.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SlopBlock</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>SlopBlock</h1>
+      <p class="tagline">Block Slop on YouTube</p>
+    </header>
+
+    <section class="stats">
+      <div class="stat-item">
+        <span class="stat-value" id="channelsReported">0</span>
+        <span class="stat-label">Channels Reported</span>
+      </div>
+      <div class="stat-item highlight">
+        <span class="stat-value" id="videosBlocked">0</span>
+        <span class="stat-label">Videos Blocked for Others</span>
+      </div>
+    </section>
+
+    <section class="quick-settings">
+      <div class="setting-row">
+        <label for="modeToggle">
+          <span class="setting-label">Mode</span>
+          <span class="setting-value" id="currentMode">Non-Strict</span>
+        </label>
+        <label class="toggle">
+          <input type="checkbox" id="modeToggle">
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+      <p class="setting-description" id="modeDescription">
+        Videos need 2+ confirmations to be blocked
+      </p>
+    </section>
+
+    <section class="info">
+      <div class="info-row">
+        <span>Blocked Channels</span>
+        <span id="blockedCount">0</span>
+      </div>
+      <div class="info-row">
+        <span>Crowd Data Entries</span>
+        <span id="crowdCount">0</span>
+      </div>
+    </section>
+
+    <footer>
+      <button id="openDashboard" class="btn-primary">Open Dashboard</button>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
