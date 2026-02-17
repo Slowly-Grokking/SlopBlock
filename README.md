@@ -1,3 +1,6 @@
+I was unsuccessful in getting anyone else to use or even test this with me, so I never added it to the chrome store, and haven't been maintaining this repo.
+If you want to use this extension please post an issue to express interest, and I'll continue working on this. It's just not worthwhile to make it for only me. 
+
 # SlopBlock
 
 Block slop videos on YouTube using crowd-sourced voting, similar to SponsorBlock.
